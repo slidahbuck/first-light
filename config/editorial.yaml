@@ -1,0 +1,82 @@
+# First Light — Editorial Configuration
+# Controls story scoring, module sizing, and topic priorities.
+
+# Scoring weights (sum to 1.0)
+scoring:
+  tier_weight: 0.35
+  recency_weight: 0.25
+  relevance_weight: 0.25
+  freshness_weight: 0.15
+
+# Module sizing
+modules:
+  wyntkt:
+    count: 5
+    description: "Top 5 stories of the day, cross-category"
+  hawaii:
+    min: 3
+    max: 5
+    description: "Local + business merged"
+  ai:
+    min: 1
+    max: 3
+    description: "AI developments"
+  running_stories:
+    description: "Day 3+ compressed cards"
+  watchlist:
+    description: "Items with new movement only"
+  one_big_idea:
+    count: 1
+    word_range: [200, 400]
+    focus: "AI"
+    description: "1 medium-length piece, AI focus"
+  conversation_starters:
+    count: 2
+    description: "2 discussion-worthy items"
+
+# Three-tier story flow (v3.2)
+story_flow:
+  day_1_2: "Full card in WYNTKT or category section"
+  day_3_plus: "Compressed card in Running Stories"
+  no_update_2_days: "Drops to Watchlist"
+  dual_appearance: "May appear in BOTH Running Stories AND category section"
+
+# Module placement rule
+placement:
+  rule: "A story appears in WYNTKT OR its category section, not both"
+  exception: "Running Stories carve-out allows dual appearance"
+
+# Rotating closer schedule (v3.2)
+closer:
+  tuesday: "Logistics check-in"
+  thursday: "Today's Delight"
+  friday: "Opportunity Board"
+  saturday: "Picture of the Day + weekly Quiet Today"
+  sunday: "Hawaiian word/place (preferred) or Word of the Day fallback"
+  monday: null  # No closer — Big Idea + Conversation Starters fill
+  wednesday: null  # No closer
+
+# Topic priorities (higher = more relevant to user)
+topic_priorities:
+  hawaii_business: 1.0
+  hawaii_policy: 0.9
+  real_estate: 0.9
+  infrastructure: 0.85
+  ai_enterprise: 0.85
+  ai_research: 0.8
+  economy_macro: 0.8
+  japan_pacific: 0.75
+  leadership: 0.7
+  technology: 0.65
+  national_policy: 0.5
+
+# Watchlist topics (always track, surface when movement occurs)
+watchlist_topics:
+  - "Honolulu rail progress"
+  - "Hawaii housing legislation"
+  - "Fed rate decisions"
+  - "AI regulation (US and EU)"
+  - "Pacific trade policy"
+  - "Maui wildfire recovery"
+  - "Hawaii tourism metrics"
+  - "Major AI model releases"

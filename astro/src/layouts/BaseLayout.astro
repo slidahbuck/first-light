@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'A personal daily intelligence brief' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title} — First Light</title>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/"><h1>First Light</h1></a>
+    <nav>
+      <a href="/">Today</a> · <a href="/archive">Archive</a>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    First Light Daily — Personal intelligence brief
+  </footer>
+</body>
+</html>

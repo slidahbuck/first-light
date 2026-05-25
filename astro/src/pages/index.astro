@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLatestDay, formatDate } from '../lib/content';
+
+const day = await getLatestDay();
+const dateDisplay = day ? formatDate(day.date) : 'No content yet';
+const audioPath = day ? `/audio/${day.date}.mp3` : null;
+---
+<BaseLayout title={dateDisplay}>
+  {day ? (
+    <>
+      <p class="date" style="color: var(--color-text-secondary); margin-bottom: var(--spacing-xl);">
+        {dateDisplay}
+      </p>
+
+      <div class="audio-section">
+        <strong>Listen to today's brief</strong>
+        <audio controls preload="none">
+          <source src={audioPath} type="audio/mpeg" />
+          Audio not yet available for today.
+        </audio>
+      </div>
+
+      <article class="daily-content" set:html={day.html} />
+    </>
+  ) : (
+    <p>No content available yet. The first daily brief will appear here once the pipeline runs.</p>
+  )}
+</BaseLayout>

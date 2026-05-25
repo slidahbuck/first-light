@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllDays, formatDate } from '../lib/content';
+
+const days = await getAllDays();
+---
+<BaseLayout title="Archive">
+  <h2 style="margin-bottom: var(--spacing-xl);">Archive</h2>
+
+  {days.length > 0 ? (
+    <ul class="archive-list">
+      {days.map(day => (
+        <li>
+          <a href={`/${day.date}`}>{formatDate(day.date)}</a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No archive entries yet.</p>
+  )}
+</BaseLayout>

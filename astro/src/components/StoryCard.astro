@@ -1,0 +1,32 @@
+---
+interface Props {
+  headline: string;
+  whyItMatters: string;
+  source?: string;
+  date?: string;
+  confidence?: string;
+  tier?: string;
+  tags?: string[];
+}
+
+const { headline, whyItMatters, source, date, confidence, tier, tags } = Astro.props;
+---
+<article class="card">
+  <h3>{headline}</h3>
+  <div class="why-it-matters">
+    <p>{whyItMatters}</p>
+  </div>
+  {(source || date || confidence) && (
+    <div class="meta">
+      {source && <span>{source}</span>}
+      {date && <span>{date}</span>}
+      {confidence && <span>{confidence}</span>}
+      {tier && <span>{tier}</span>}
+    </div>
+  )}
+  {tags && tags.length > 0 && (
+    <div class="meta" style="margin-top: 0.25rem;">
+      {tags.map(tag => <span>{tag}</span>)}
+    </div>
+  )}
+</article>

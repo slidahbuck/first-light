@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+.astro/
+
+# Environment & secrets
+.env
+.env.*
+secrets.env
+config/secrets.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Audio (large files - stored in R2, not git)
+audio/*.mp3
+audio/*.wav
+audio/*.aiff
+
+# Temporary
+*.tmp
+*.log

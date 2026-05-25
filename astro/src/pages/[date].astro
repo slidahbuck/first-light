@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllDays, getDay, formatDate } from '../lib/content';
+
+export async function getStaticPaths() {
+  const days = await getAllDays();
+  return days.map(day => ({
+    params: { date: day.date },
+  }));
+}
+
+const { date } = Astro.params;
+const day = await getDay(date);
+
+if (!day) {
+  return Astro.redirect('/');
+}
+
+const dateDisplay = formatDate(day.date);
+const audioPath = `/audio/${day.date}.mp3`;
+---
+<BaseLayout title={dateDisplay}>
+  <p class="date" style="color: var(--color-text-secondary); margin-bottom: var(--spacing-xl);">
+    {dateDisplay}
+  </p>
+
+  <div class="audio-section">
+    <strong>Listen to this brief</strong>
+    <audio controls preload="none">
+      <source src={audioPath} type="audio/mpeg" />
+      Audio not available.
+    </audio>
+  </div>
+
+  <article class="daily-content" set:html={day.html} />
+
+  <div style="margin-top: var(--spacing-2xl);">
+    <a href="/archive">&larr; Back to archive</a>
+  </div>
+</BaseLayout>
